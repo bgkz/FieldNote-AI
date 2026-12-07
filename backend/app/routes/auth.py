@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from backend.app.dependencies.users import get_users_service
 from backend.app.exceptions.auth import InvalidCredentialsError
 from backend.app.exceptions.users import UserRetrievalError
-from backend.app.schemas.auth import LoginRequest
+from backend.app.schemas.auth import LoginRequest, LoginResponse
 from backend.app.services.users_service import UsersService
 
 router = APIRouter(prefix="/auth")
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/auth")
 def login(
     login_request: LoginRequest,
     users_service: UsersService = Depends(get_users_service),  # noqa: B008
-):
+) -> LoginResponse:
 
     try:
         return users_service.authenticate(login_request=login_request)
