@@ -1,4 +1,4 @@
-from app.routes.auth import router as auth_router
+from backend.app.routes.auth import router as auth_router
 from fastapi import FastAPI
 
 app = FastAPI()
