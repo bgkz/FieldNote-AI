@@ -1,12 +1,38 @@
 import { Text, View, TextInput, Button } from "react-native";
 import { useState } from "react";
 
+import { API_BASE_URL } from "@/config/api";
+
 export default function LoginView() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleLogin(): void {
-    alert("login yey");
+  async function handleLogin() {
+    setErrorMessage("");
+    try {
+      const response = await fetch(API_BASE_URL + "/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
+      });
+
+      if (response.ok) {
+        alert("Süper");
+      } else {
+        if (response.status == 422) {
+          setErrorMessage("Please check your input.");
+          return;
+        }
+      }
+    } catch {
+      setErrorMessage("Service unavaible, please try later");
+    }
   }
 
   return (
@@ -53,6 +79,22 @@ export default function LoginView() {
         />
       </View>
       <Button title="Einloggen" onPress={() => handleLogin()} />
+      {errorMessage ? (
+        <Text
+          style={{
+            color: "#b91c1c",
+            backgroundColor: "#fee2e2",
+            padding: 12,
+            borderRadius: 8,
+            marginTop: 12,
+            fontWeight: "600",
+            textAlign: "center",
+            width: "100%",
+          }}
+        >
+          {errorMessage}
+        </Text>
+      ) : null}
     </View>
   );
 }
