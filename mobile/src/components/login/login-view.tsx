@@ -25,7 +25,7 @@ export default function LoginView() {
       const data = await response.json();
 
       if (response.ok) {
-        alert("Süper");
+        alert("Login erfolgreich");
       } else {
         if (response.status == 422) {
           setErrorMessage("Please check your input.");
