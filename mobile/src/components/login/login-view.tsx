@@ -22,6 +22,8 @@ export default function LoginView() {
         }),
       });
 
+      const data = await response.json();
+
       if (response.ok) {
         alert("Süper");
       } else {
@@ -29,6 +31,8 @@ export default function LoginView() {
           setErrorMessage("Please check your input.");
           return;
         }
+        setErrorMessage(data.detail);
+        return;
       }
     } catch {
       setErrorMessage("Service unavaible, please try later");
