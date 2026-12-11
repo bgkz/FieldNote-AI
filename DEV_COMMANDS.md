@@ -17,7 +17,13 @@ docker compose up --build -d
 docker compose logs -f frontend
 
 Expo-Dev-Server: http://localhost:8081
-Der Quellcode aus mobile wird eingebunden; Änderungen werden direkt übernommen.
+Der Quellcode aus mobile wird alle 750 ms in den Container synchronisiert.
+Dadurch erkennt Expo Änderungen auch unter Docker Desktop auf Windows.
+Expo Go muss Fast Refresh aktiviert haben. Der Expo-Login bleibt in einem
+Docker-Volume erhalten.
+
+Login im Container (mit einem Expo-Passwort, nicht dem Google-Passwort):
+docker compose exec frontend npx expo login --no-browser
 
 Für Expo Go auf dem Handy in der .env im Projektstamm EXPO_HOST auf die
 LAN-IP des PCs setzen (z. B. EXPO_HOST=192.168.178.20), danach:
@@ -28,4 +34,4 @@ Netzwerk sein. Die API-Adresse in mobile/src/config/api.ts muss ebenfalls
 auf die LAN-IP des PCs mit Port 8000 zeigen.
 
 Nach Änderungen an package.json oder package-lock.json:
-docker compose up --build -d --renew-anon-volumes frontend
+docker compose up --build -d frontend

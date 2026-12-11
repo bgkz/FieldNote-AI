@@ -30,16 +30,18 @@ services:
   frontend:
     build:
       context: ./mobile
+    command: ["node", "/workspace/scripts/docker-dev.cjs"]
     environment:
       REACT_NATIVE_PACKAGER_HOSTNAME: ${EXPO_HOST:-localhost}
     ports:
       - "8081:8081"
     volumes:
-      - ./mobile:/app
-      - /app/node_modules
+      - ./mobile:/workspace:ro
       - /app/.expo
+      - expo_auth:/root/.expo
     stdin_open: true
     tty: true
 
 volumes:
   postgres_data:
+  expo_auth:
