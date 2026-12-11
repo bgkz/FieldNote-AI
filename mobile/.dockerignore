@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+.git/
+.git-leftover/
+.claude/
+.vscode/
+.env
+.env.*
+npm-debug.log*
