@@ -13,7 +13,7 @@ export default function HomeScreen() {
       }}
     >
       <Text style={{ fontSize: 28, color: "#000000" }}>
-        Welcome to FieldNote AI!
+        Welcome to FieldNote AI!!!!
       </Text>
       <LoginView />
     </View>
